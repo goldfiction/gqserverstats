@@ -1,0 +1,36 @@
+{
+  "name": "gqserverstats",
+  "version": "0.0.1",
+  "description": "A monitoring tool for network clients reporting to a server.",
+  "repository": "git@github.com:goldfiction/gqserverstats.git",
+  "private": false,
+  "main": "server.coffee",
+  "node_version": "18.20.2",
+  "dependencies": {
+    "os-utils":"",
+    "request":"",
+    "async":"",
+    "chalk":""
+  },
+  "devDependencies": {
+    "gqtest": ">=0.0.17",
+    "coffeescript": "2.7.0",
+    "nodemon": "3.1.10"
+  },
+  "scripts": {
+    "start":"node --require coffeescript/register --no-warnings client.coffee",
+    "test": "node --require coffeescript/register --no-warnings server.coffee",
+    "client":"node --require coffeescript/register --no-warnings client.coffee",
+    "server": "node --require coffeescript/register --no-warnings server.coffee",
+    "test:watch": "nodemon --delay 2 -q -x \"npm test\"",
+    "install:nobin": "npm install --no-bin-links --no-optional --omit=optional --ignore-scripts",
+    "install:prod": "npm install --production",
+    "install:prod2": "npm install --omit=dev --no-bin-links",
+    "git": "git add .; git commit -m \"update\"; echo gitted...",
+    "commit": "git push origin master & git push github master & git push bitbucket master & git push nodegit master",
+    "git:push": "git push scm; echo pushed...",
+    "git:setup": "git config --global user.name \"username\";git config --global user.email \"username@gmail.com\";git branch --set-upstream-to=origin/master master;"
+  },
+  "author": "glidev5@gmail.com",
+  "license": "MIT"
+}
